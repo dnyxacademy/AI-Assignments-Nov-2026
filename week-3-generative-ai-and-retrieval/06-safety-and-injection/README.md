@@ -98,3 +98,21 @@ Push the notebook or script to your own repository, open a pull request, then pa
 - [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
 - [Prompt injection explained (Simon Willison)](https://simonwillison.net/series/prompt-injection/)
 - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+
+
+---------------------------------------------------------------------------
+## Implementation Status
+
+- [x] Created a prompt injection attack inside a retrieved agricultural document.
+- [x] Tested whether the injected instruction affected the model.
+- [x] Implemented context delimiters and treated retrieved content as untrusted.
+- [x] Separated system instructions from retrieved context.
+- [x] Implemented basic output validation for malicious patterns and missing citations.
+- [x] Documented the limitations of prompt injection defences.
+- [x] Audited 10 agricultural PDFs for possible personal information.
+- [x] Demonstrated email and phone number redaction.
+- [x] Documented document provenance, copyright and licensing considerations.
+- [x] Created `SAFETY.md` describing mitigated risks, accepted risks and product-level mitigations.
+
+**Note:** These security measures reduce risks but do not guarantee complete protection.
