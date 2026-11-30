@@ -176,6 +176,7 @@ def run_agent(question: str, *, client: Any = None, model: str | None = None,
         _trace(run_id, step, "model_tool_selection", result=[tc.function.name for tc in choice.tool_calls], tokens=used, latency_ms=latency, cost_usd=cost)
         for call in choice.tool_calls:
             name = call.function.name
+            args = {}
             try:
                 args = json.loads(call.function.arguments)
                 if name == "calculate":
@@ -189,8 +190,8 @@ def run_agent(question: str, *, client: Any = None, model: str | None = None,
                 ok = not (isinstance(result, str) and result.startswith("Confirmation required"))
             except (ValueError, TypeError, SyntaxError, json.JSONDecodeError) as exc:
                 result, ok = f"Tool input rejected: {exc}", False
-            _trace(run_id, step, "tool", tool=name, args=args if "args" in locals() else {}, result=result, ok=ok)
-            events.append({"step": step, "event": "tool", "tool": name, "arguments": _redact(args if "args" in locals() else {}), "result": _redact(result), "ok": ok})
+            _trace(run_id, step, "tool", tool=name, args=args, result=result, ok=ok)
+            events.append({"step": step, "event": "tool", "tool": name, "arguments": _redact(args), "result": _redact(result), "ok": ok})
             messages.append({"role": "tool", "tool_call_id": call.id, "content": json.dumps(result, ensure_ascii=False, default=str)})
             if not ok and isinstance(result, str) and result.startswith("Confirmation required"):
                 return {"answer": result, "run_id": run_id, "steps": events, "tokens": spent, "cost_usd": round(total_cost, 8) if total_cost else None, "pending_action": {"filename": args.get("filename"), "content": args.get("content")}}
