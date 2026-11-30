@@ -1,0 +1,56 @@
+﻿Test Case,Question,Expected Document,Retrieved Document,Result,Retrieved Information
+1,What is irrigation?,True,True,PASS,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+2,Explain drip irrigation.,True,True,PASS,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+3,Explain sprinkler irrigation.,True,True,PASS,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+4,Where does drip irrigation deliver water?,True,True,PASS,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+5,How does sprinkler irrigation distribute water?,True,True,PASS,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+6,What factors affect irrigation method selection?,True,True,PASS,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+7,How can powdery mildew on rose leaves be treated?,False,True,FAIL,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+8,Which insecticide controls aphids?,False,False,PASS,No matching information found.
+9,What fertilizer should farmers use for maize?,False,True,FAIL,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."
+10,When should wheat be harvested?,False,True,FAIL,"[Source: irrigation.txt, Page: 1]
+Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions."

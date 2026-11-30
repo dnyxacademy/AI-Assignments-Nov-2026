@@ -1,0 +1,12 @@
+﻿{
+  "mcpServers": {
+    "agri-advisor": {
+      "type": "stdio",
+      "command": "C:\\python314\\python.exe",
+      "args": [
+        "-u",
+        "C:\\Users\\amirtha\\AI-Assignments-Nov-2026\\week-4-agents-and-mcp\\03-write-mcp-server\\server.py"
+      ]
+    }
+  }
+}

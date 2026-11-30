@@ -1,0 +1,5 @@
+﻿Irrigation is the process of supplying water to crops.
+Drip irrigation delivers water directly to plant roots.
+Sprinkler irrigation distributes water through sprinklers.
+Farmers should select irrigation methods based on soil,
+crop type, water availability and weather conditions.
