@@ -1,42 +1,252 @@
-# Week 4 — Agents, MCP and shipping
+# Agriculture Knowledge Agent — Week 4 Final Project
 
-**23–28 November**
+A tool-using agriculture knowledge assistant built on the Week 3 RAG corpus. It retrieves passages from agricultural PDFs, calculates transparent field-water volumes, and can save a user-confirmed note. The same capabilities are exposed through a Gemini function-calling agent, an MCP server, a FastAPI service and a Streamlit demo.
 
-From something that answers to something that acts. Tool calling, guardrails, traces, an MCP server of your own, and then the whole thing deployed with an honest account of what it gets wrong.
+> **Status:** The agent, MCP server, FastAPI backend and Streamlit frontend are implemented. The application is deployed on Railway and publicly accessible. The backend health check, real agriculture queries, and HTTP 429 rate-limit test have been verified. Ten evaluation cases passed across multiple runs (not one uninterrupted full-suite run), and all five automated unit tests passed.
 
-## What you will learn this week
+## Architecture
 
-- Think, act, observe — and when a plain function is the better answer
-- Planning, reflection and routing; guardrails, cost control and tracing
-- MCP: hosts, clients, servers; writing your own in Python
-- FastAPI, rate limits, logging, and deploying
-- Documenting results and failures honestly
+```mermaid
+flowchart TD
+    U[User / Streamlit UI] --> API[FastAPI /ask]
+    API --> AG[Gemini Agent Loop]
+    AG -->|tool call| RAG[Chroma + MiniLM document lookup]
+    AG -->|tool call| CALC[Water-volume calculator]
+    AG -->|confirmed tool call| SAVE[Safe note writer]
+    RAG --> DOCS[Week 3 agriculture PDF chunks]
+    AG --> TR[JSONL traces]
+    MCP[MCP Host] --> MC[MCP Client]
+    MC --> MS[MCP Server]
+    MS --> RAG
+    MS --> CALC
+    MS --> SAVE
+    AG --> ANS[Answer + citations]
+    ANS --> API
+    API --> U
+```
 
-## The assignments
+## Project Structure
 
-| # | Assignment | Day | Level | Hours |
-| --- | --- | --- | --- | --- |
-| 1 | [From Chatbot to Agent: Tool Calling](./01-tool-calling/README.md) | Mon | Medium | 3–4 |
-| 2 | [Agent Patterns, Guardrails and Traces](./02-agent-patterns-and-traces/README.md) | Tue | Hard | 4 |
-| 3 | [Write an MCP Server](./03-mcp-server/README.md) | Wed | Hard | 4 |
-| 4 | [Deploy It as a Service](./04-deploy-fastapi/README.md) | Thu | Medium | 3–4 |
-| 5 | [A README and a Demo Video](./05-readme-and-demo/README.md) | Thu | Easy | 2–3 |
-| 6 | [Final Project](./06-final-project/README.md) | Sat | Hard | the whole month |
+- `agri_agent/agent.py` — Capped Gemini think/act/observe loop.
+- `agri_agent/tools.py` — Document lookup, water calculator and guarded note writer.
+- `agri_agent/rag.py` — Adapter for the Week 3 Chroma collection.
+- `agri_agent/tracing.py` — JSONL trace writer.
+- `agri_agent/evaluation.py` — Ten-case evaluation runner.
+- `mcp_server.py` — MCP tools and `agriculture://documents` resource.
+- `api.py` — FastAPI `/ask` and `/health` endpoints with request validation and per-IP rate limiting.
+- `streamlit_app.py` — Streamlit UI that displays answers and citations.
+- `ingest_pdfs.py` — Optional way to rebuild Chroma from the Week 3 PDFs.
 
-## This week’s submission
+## Setup
 
-**Demo Day is Friday 27 November** — five minutes each. The final submission is due **by noon on Saturday 28 November**. The nine-row minimum bar is in the [Final Project brief](./06-final-project/README.md); read it on Monday, not on the Friday.
+Tested setup target: Python 3.11.
 
-## Read this before you start
+1. Clone the repository and enter this directory.
 
-Two specific ones. **Cap your agent's loops and its budget** before you let it run unattended — an agent with no iteration limit calling a paid model is the fastest way to an unpleasant bill, and it happens to someone every batch.
+2. Create a virtual environment:
 
-And **do not delete your earlier work while tidying up.** The final project requires your Week 1 to 3 work to still be visible: the baseline, the deep-learning comparison, the retrieval evaluation. The progression is what is being assessed.
+   ```bash
+   python -m venv .venv
 
-## The AI strand this week
+   # Windows PowerShell
+   .venv\Scripts\Activate.ps1
 
-Thursday is a full session: planning, building and reviewing with an assistant, instruction files, and MCP servers.
+   # macOS/Linux
+   source .venv/bin/activate
+   ```
 
----
+3. Install dependencies:
 
-[All weeks](../README.md) · [How to submit](../README.md#how-to-submit) · [How you are marked](../README.md#how-you-are-marked)
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Copy `.env.example` to `.env`, then set `GEMINI_API_KEY` in your environment. Never commit `.env`.
+
+5. Put the Week 3 agriculture PDFs in `data/documents/` (the directory is ignored by Git). If your Week 3 `chroma_db/` is available, place it at the configured path. Otherwise rebuild it:
+
+   ```bash
+   python ingest_pdfs.py --input-dir data/documents --db-dir chroma_db
+   ```
+
+   For scanned PDFs, run the OCR workflow from Week 3 before indexing.
+
+6. Run the local tests:
+
+   ```bash
+   pytest -q
+   ```
+
+7. Run the API and UI in separate terminals:
+
+   ```bash
+   uvicorn api:app --reload
+   ```
+
+   ```bash
+   streamlit run streamlit_app.py
+   ```
+
+## Environment Variables
+
+| Name | Purpose |
+|---|---|
+| `GEMINI_API_KEY` | Gemini API credential |
+| `GEMINI_MODEL` | Model identifier |
+| `CHROMA_PATH` | Persistent Chroma directory |
+| `CHROMA_COLLECTION` | Chroma collection name |
+| `EMBEDDING_MODEL` | Sentence-transformers model |
+| `AGENT_OUTPUT_DIR` | Safe directory for confirmed notes |
+| `AGENT_MAX_STEPS` | Maximum model/tool loop steps |
+| `AGENT_MAX_TOKENS` | Token budget per request |
+| `RATE_LIMIT_PER_MINUTE` | API request limit per caller |
+| `INPUT_COST_PER_MILLION` | Current provider input price used for estimate |
+| `OUTPUT_COST_PER_MILLION` | Current provider output price used for estimate |
+| `API_BASE_URL` | FastAPI base URL used by Streamlit |
+
+## Run the Ten-Case Evaluation
+
+After configuring the API key and Chroma corpus:
+
+```bash
+python -m agri_agent.evaluation
+```
+
+The runner writes `evaluation/results.json` and JSONL traces to `traces/agent_runs.jsonl`.
+
+It reports pass rate, average latency and average estimated cost. Cost is only meaningful if the two pricing environment variables match the current price sheet for the chosen model.
+
+The evaluator uses outcome checks that should be reviewed against actual answers. Do not report a pass rate without inspecting failures.
+
+## MCP Server
+
+The MCP server exposes three tools:
+
+- `lookup_agriculture_guidance(query, top_k)` — Read-only RAG search.
+- `calculate_field_water(area_hectares, water_mm)` — Water-volume calculation.
+- `save_note_after_confirmation(filename, content, confirmed)` — Side effect requiring confirmation.
+
+It also exposes the `agriculture://documents` resource.
+
+See `03-mcp-server/README.md` for host setup. MCP host integration was tested using GitHub Copilot in VS Code.
+
+## API
+
+The FastAPI service exposes:
+
+- `GET /health` — Service health.
+- `POST /ask` — Ask an agriculture-related question.
+
+Example request body:
+
+```json
+{
+  "question": "What do my documents say about maize pests?",
+  "confirm_actions": false
+}
+```
+
+Example local requests:
+
+```bash
+curl http://localhost:8000/health
+```
+
+```bash
+curl -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What do my documents say about maize pests?","confirm_actions":false}'
+```
+
+The API caps question length at 500 characters and applies an in-memory rate limit per caller.
+
+The public API uses Railway's `X-Real-IP` header to identify the original caller rather than relying on the changing internal proxy address.
+
+For multi-worker production deployment, replace the in-memory limiter with Redis or a platform gateway. The current in-memory limiter operates per application process and is not shared across multiple workers.
+
+Logs omit question text and retrieved passages to reduce personal-data exposure.
+
+## Deployment — Railway
+
+The application is deployed on Railway with separate backend and frontend services.
+
+### Public Deployment URLs
+
+| Component | Public URL |
+|---|---|
+| FastAPI Backend | https://ai-assignments-nov-2026-production.up.railway.app |
+| Streamlit Frontend | https://pacific-magic-production-00ebf7f6.up.railway.app |
+
+### Deployment Verification
+
+The following checks were completed against the public deployment:
+
+1. **Backend health check:** The `/health` endpoint returned:
+
+   ```json
+   {
+     "status": "ok",
+     "agent_ready": true
+   }
+   ```
+
+2. **Real API query:** A public `POST /ask` request successfully returned an agriculture-related answer with document citations.
+
+3. **Rate-limit verification:**
+   - The first request returned HTTP 200 OK.
+   - A second request within the 60-second window returned HTTP 429 Too Many Requests.
+   - The response was:
+
+     ```json
+     {
+       "detail": "Rate limit exceeded. Try again later."
+     }
+     ```
+
+4. **Rate-limit configuration:** The production setting was restored to `RATE_LIMIT_PER_MINUTE=10` after testing.
+
+5. **Frontend verification:** The public Streamlit URL was opened in a browser, and the Agriculture Knowledge Agent interface loaded successfully.
+
+### Live Demo
+
+**[Open Agriculture Knowledge Agent — Streamlit](https://pacific-magic-production-00ebf7f6.up.railway.app)**
+
+**[Open FastAPI Backend](https://ai-assignments-nov-2026-production.up.railway.app)**
+
+**[Check API Health](https://ai-assignments-nov-2026-production.up.railway.app/health)**
+
+## Results
+
+### Week 3 RAG Evaluation
+
+Previously measured in Assignment 05:
+
+| Retrieval Method | Answer Quality |
+|---|---:|
+| Vector-only | 9.5/15 (63.33%) |
+| Hybrid | 11/15 (73.33%) |
+
+These are the recorded Week 3 results, not Week 4 agent evaluation results.
+
+### Week 4 Agent Evaluation
+
+The ten evaluation cases (A01–A10) passed across multiple runs.
+
+| Evaluation Cases | Result |
+|---|---|
+| A01–A07 | Passed in initial evaluation |
+| A08–A09 | Passed in subsequent individual runs |
+| A10 | Passed in a separate individual run |
+
+**Important:** These results were collected across multiple runs. They were not produced by one uninterrupted full-suite execution.
+
+Additional verification:
+
+- Automated unit tests: **5/5 passed**
+## Demo Video
+
+**Agriculture Knowledge Agent � Week 4 Demonstration**
+
+[Watch the project demonstration](https://youtu.be/1pAOlLu7yoQ)
+
+**Duration:** 3 minutes 35 seconds.

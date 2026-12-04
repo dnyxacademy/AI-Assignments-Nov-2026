@@ -1,108 +1,122 @@
-# 3. Write an MCP Server
+# Assignment 3 — Write an MCP Server
 
-**Week 4 - Agents, MCP and shipping · Wed · Hard · about 4 hours**
+## Overview
 
-## What you will practise
+This project exposes the agriculture RAG knowledge base and supporting utilities through a Python **Model Context Protocol (MCP) server**. The server uses FastMCP and the standard input/output (stdio) transport so an MCP-capable host can launch it as a local process.
 
-- MCP: hosts, clients and servers
-- Tools, resources and prompts
-- Writing a small server in Python
+## Host, client and server
 
-## Before you start
+- **Host:** Visual Studio Code with GitHub Copilot Chat in Agent mode.
+- **Client:** VS Code's MCP client, which manages the protocol connection to the configured server.
+- **Server:** This project's Python process (`mcp_server.py`), which exposes agriculture tools and a document-list resource.
 
-Finish 02. Workshop day. Install the MCP Python SDK before the session.
+The host is the application the user interacts with. The client manages the protocol connection. The server provides the tools and resources that the host can make available to the model.
 
-## The task
+## Exposed capabilities
 
-Yesterday your tools worked only inside your own script. MCP is the standard that lets any compatible host use them.
+### Tools
 
-1. Understand the three parts and write one sentence each:
-   - **host**: the application a person uses - an editor, a desktop assistant
-   - **client**: the host's connector to one server
-   - **server**: your code, exposing capabilities
-2. Use an **existing** MCP server first - a filesystem or fetch server - connected to a host that supports MCP. Seeing one work makes writing one far easier.
-3. Write your **own server** in Python exposing one genuinely useful tool from your project. The obvious choice is your RAG document lookup: that turns your month of work into something any MCP host can query.
-4. Expose one **resource** as well as the tool, and write down the difference: a tool is something the model *does*; a resource is something it *reads*.
-5. Connect your server to a real host and use it. Screenshot it working and commit the screenshot.
-6. Handle errors properly. A tool that raises an unhandled exception breaks the host's conversation - return a clear error message instead.
-7. Write a README for your server: what it exposes, how to configure it, what it needs. Someone else should be able to run it from your instructions alone.
+- `lookup_agriculture_guidance(query, top_k)` — searches the agriculture RAG collection and returns retrieved passages with source PDF filenames and chunk labels.
+- `calculate_field_water(area_hectares, water_mm)` — calculates the water volume required for a field.
+- `save_note_after_confirmation(filename, content, confirmed)` — writes a note only when explicit confirmation is supplied.
 
-Writing the server is the mark of the day, but step 2 first will save you hours of confusion.
+### Resource
 
-## Example
+- `agriculture://documents` — read-only resource that lists the document filenames indexed in ChromaDB.
 
-A complete, working MCP server in about fifteen lines:
+A **tool** is an action the model can invoke. A **resource** is read-only context a host can fetch. The document resource lists indexed filenames; it does not perform a semantic search.
 
-```python
-# server.py
-from mcp.server.fastmcp import FastMCP
+## Requirements and setup
 
-mcp = FastMCP('agri-advisor')
+1. Use the project's Python virtual environment.
+2. Install the pinned dependencies:
 
-@mcp.tool()
-def lookup_guidance(query: str, top_k: int = 5) -> str:
-    """Search the agricultural advisory documents.
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
 
-    Use for questions about crops, irrigation, pests or soil.
-    Returns the most relevant passages with their sources.
-    """
-    try:
-        hits = collection.query(query_texts=[query], n_results=top_k)
-    except Exception as e:
-        return f'Search unavailable: {e}'          # a message, not a crash
-    return '\n\n'.join(
-        f"[{m['filename']} chunk {m['chunk']}] {d}"
-        for d, m in zip(hits['documents'][0], hits['metadatas'][0])
-    )
+3. Configure the required environment variables in `.env` using `.env.example` as a template. Do not commit `.env` or API keys.
+4. Ensure the ChromaDB collection is available at the configured `CHROMA_PATH`.
 
-@mcp.resource('docs://list')
-def list_documents() -> str:
-    """The documents available to search."""
-    return '\n'.join(sorted(set(m['filename'] for m in all_metadatas)))
+The MCP SDK is constrained to version 1.x in `requirements.txt` (`mcp[cli]>=1.0.0,<2.0.0`) because this server uses the v1 `mcp.server.fastmcp.FastMCP` API.
 
-if __name__ == '__main__':
-    mcp.run()
+## Run locally
+
+From the `week-4-agents-and-mcp` directory:
+
+```powershell
+python .\mcp_server.py
 ```
 
-The docstring is not a comment - it is what the model reads to decide whether to call your tool. Write it for the model, the way you would write an API doc for a colleague.
+The server uses stdio transport. When launched by an MCP host, it normally waits for protocol messages and does not need to print a startup banner. For normal host use, configure the host to launch the process rather than starting a separate server terminal manually.
 
-Registering it with a host:
+## Connect to VS Code GitHub Copilot
+
+Create a `.mcp.json` file in the `week-4-agents-and-mcp` workspace root:
 
 ```json
 {
   "mcpServers": {
-    "agri-advisor": { "command": "python", "args": ["/absolute/path/to/server.py"] }
+    "agricultureMCP": {
+      "command": "C:\\dynx\\AI-Assignments-Nov-2026\\week-4-agents-and-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "mcp_server.py"
+      ]
+    }
   }
 }
 ```
 
-## Done when
+The command above is the local Windows path used during development. Update it if the project is cloned to a different location or if the virtual environment is stored elsewhere.
 
-Tick every line yourself before you submit. If one of them fails, the assignment is not finished.
+Then:
 
-- [ ] Host, client and server are each explained in one sentence
-- [ ] An existing MCP server was connected to a host and used
-- [ ] Your own server exposes at least one working tool
-- [ ] A resource is exposed too, and the tool-against-resource difference is written down
-- [ ] The server is connected to a real host, with a screenshot committed
-- [ ] Tool errors return a message rather than raising
-- [ ] A README lets someone else run your server from scratch
+1. Open the project folder in VS Code.
+2. Open the Command Palette and run **MCP: List Servers**.
+3. Select `agricultureMCP` and start it. Accept the workspace trust prompt if VS Code displays one.
+4. Open GitHub Copilot Chat in **Agent** mode and ensure the agriculture MCP tools are enabled in the tools picker.
 
-## How we mark it
+## Host integration test
 
-| What we look at | Exemplary | Adequate | Needs work |
-| --- | --- | --- | --- |
-| **Understanding** | All three parts explained correctly | Roughly right | Confused |
-| **Your server** | Tool and resource both working in a real host | Tool works | Does not run |
-| **Tool description** | Docstring precise enough to guide the model well | Present | Vague or missing |
-| **Documentation** | Someone else could run it unaided | Partial | None |
+The server was started from VS Code GitHub Copilot and the `lookup_agriculture_guidance` MCP tool was invoked from Copilot Chat with the query:
 
-## How to submit
+> maize stem borer management
 
-Push the notebook or script to your own repository, open a pull request, then paste the pull request link into the matching lesson in Dnyx Learn. The full steps are in [How to submit](../../README.md#how-to-submit).
+Copilot reported a successful tool invocation and displayed retrieved passages with source filenames and chunk numbers. The visible results included passages from:
 
-## Go deeper (optional, not marked)
+- `Insect-pests-of-maize-and-their-management.pdf` — chunks 13, 14, 17 and 19.
+- `maize-diseases-and-their-management.pdf` — chunk 0.
 
-- [MCP - introduction](https://modelcontextprotocol.io/docs/getting-started/intro)
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-- [Example MCP servers](https://github.com/modelcontextprotocol/servers)
+This confirms that the VS Code host connected to the MCP server and successfully invoked the agriculture lookup tool. The disease-document result is less directly relevant to the stem-borer query and is a useful retrieval-quality limitation to investigate.
+
+### Additional host-level tests
+
+The other two capabilities were also tested successfully through GitHub Copilot Chat in VS Code Agent mode:
+
+- **`calculate_field_water` tool:** called with `area_hectares=2` and `water_mm=50`. The MCP tool returned `water_volume_m3=1000.0` and `water_volume_litres=1000000.0`.
+- **`agriculture://documents` resource:** Copilot used the host's **Read MCP resource** action and returned the indexed PDF filenames. The resource listed 10 agriculture PDFs.
+
+Together, these tests verify that the host can invoke both calculation and retrieval tools and read the server's document-list resource.
+
+## Error handling and safety
+
+- Tool errors should be returned as readable messages so a failed lookup or calculation does not unnecessarily terminate the host session.
+- The note-writing tool is a side effect and requires explicit confirmation.
+- Keep `.env`, API keys, local ChromaDB files, and private source documents out of version control.
+- Treat retrieved agricultural guidance as source material, not automatically as current regulatory or pesticide-use advice. Verify time-sensitive recommendations against authoritative local guidance.
+
+## Evidence
+
+The three genuine VS Code screenshots have been saved in `03-mcp-server/screenshots/` as:
+
+- `mcp-resource-read-1.png` — successful `lookup_agriculture_guidance` call, showing retrieved passages, PDF filenames and chunk numbers.
+- `mcp-resource-read-2.png` — successful `calculate_field_water` call for a 2-hectare field and 50 mm water depth, returning 1,000 m³ (1,000,000 litres).
+- `mcp-resource-read-3.png` — successful read of the `agriculture://documents` resource, showing the indexed PDF filenames.
+
+These screenshots document successful host-level testing of all three exposed capabilities through VS Code GitHub Copilot. Keep the filenames consistent with the actual files in the screenshots folder.
+
+## Limitations and next improvements
+
+- Evaluate retrieval relevance for queries that return passages from adjacent but not directly relevant agriculture documents.
+- Improve retrieval relevance for queries that return passages from adjacent but not directly relevant agriculture documents.
+- Record representative success and failure cases in the assignment evaluation notes.

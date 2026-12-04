@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+chroma_db/
+data/documents/
+agent_output/
+traces/*.jsonl
+evaluation/results.json
+.streamlit/secrets.toml
+
+chroma_db_incomplete_backup/
+
+chroma_db_deploy.zip
+.mcp.json

@@ -1,0 +1,920 @@
+{
+  "total_trace_records": 56,
+  "total_runs": 15,
+  "event_counts": {
+    "model_call": 35,
+    "tool_call": 21
+  },
+  "runs": [
+    {
+      "run_id": "c600fc82-edbc-498a-85d9-52bd20cadf5b",
+      "case_id": null,
+      "model_calls": 4,
+      "tools_called": [
+        "search_agriculture_docs",
+        "search_agriculture_docs",
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 3,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 35,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.4073638916015625
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 13,
+                "distance": 0.4476323127746582
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 17,
+                "distance": 0.49465203285217285
+              },
+              {
+                "source": "maize-diseases-and-their-management.pdf",
+                "chunk": 0,
+                "distance": 0.5018298029899597
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 19,
+                "distance": 0.5294085741043091
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 45,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.3862391710281372
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 4,
+                "distance": 0.528826117515564
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 4,
+                "distance": 0.5620786547660828
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 16,
+                "distance": 0.5886833667755127
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 7,
+                "distance": 0.5893385410308838
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 58,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 19,
+                "distance": 0.2842227816581726
+              },
+              {
+                "source": "BasmatiRiceReviseResige_.pdf",
+                "chunk": 7,
+                "distance": 0.35162031650543213
+              },
+              {
+                "source": "VegetableCropsenglish_.pdf",
+                "chunk": 0,
+                "distance": 0.39321035146713257
+              },
+              {
+                "source": "BasmatiRiceReviseResige_.pdf",
+                "chunk": 8,
+                "distance": 0.41558051109313965
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 18,
+                "distance": 0.41610610485076904
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 7433,
+      "model_latency_ms": 5514.07
+    },
+    {
+      "run_id": "0bcd20b9-aaec-42d1-aa11-a457dbef228c",
+      "case_id": null,
+      "model_calls": 3,
+      "tools_called": [
+        "search_agriculture_docs",
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 2,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 35,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.4073638916015625
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 13,
+                "distance": 0.4476323127746582
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 17,
+                "distance": 0.49465203285217285
+              },
+              {
+                "source": "maize-diseases-and-their-management.pdf",
+                "chunk": 0,
+                "distance": 0.5018298029899597
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 19,
+                "distance": 0.5294085741043091
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 55,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.49605220556259155
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 16,
+                "distance": 0.584715723991394
+              },
+              {
+                "source": "BasmatiRiceReviseResige_.pdf",
+                "chunk": 8,
+                "distance": 0.6177412271499634
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 7,
+                "distance": 0.6196119785308838
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 8,
+                "distance": 0.6225925087928772
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 4276,
+      "model_latency_ms": 3465.17
+    },
+    {
+      "run_id": "78163618-01b2-4f53-a1a6-9dccfdb433dd",
+      "case_id": null,
+      "model_calls": 3,
+      "tools_called": [
+        "search_agriculture_docs",
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 2,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 27,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.38946372270584106
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 13,
+                "distance": 0.43316078186035156
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 17,
+                "distance": 0.4819827675819397
+              },
+              {
+                "source": "maize-diseases-and-their-management.pdf",
+                "chunk": 0,
+                "distance": 0.49187415838241577
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 19,
+                "distance": 0.5276718139648438
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 37,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.3499634265899658
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 4,
+                "distance": 0.4953160881996155
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 4,
+                "distance": 0.5470840930938721
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 16,
+                "distance": 0.556178629398346
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 7,
+                "distance": 0.5629824995994568
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 4099,
+      "model_latency_ms": 3610.14
+    },
+    {
+      "run_id": "a0656152-61c8-4193-8066-391043ef871e",
+      "case_id": null,
+      "model_calls": 3,
+      "tools_called": [
+        "search_agriculture_docs",
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 2,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 43,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.4162912368774414
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 13,
+                "distance": 0.45678895711898804
+              },
+              {
+                "source": "maize-diseases-and-their-management.pdf",
+                "chunk": 0,
+                "distance": 0.4906398057937622
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 17,
+                "distance": 0.4946235418319702
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 19,
+                "distance": 0.5251220464706421
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 81,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.26452189683914185
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 13,
+                "distance": 0.3691268563270569
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 19,
+                "distance": 0.3694572448730469
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 12,
+                "distance": 0.4260733127593994
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 18,
+                "distance": 0.45885586738586426
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 4515,
+      "model_latency_ms": 3883.94
+    },
+    {
+      "run_id": "eba8d9dc-cfaa-4e0b-871b-bc946d8cb932",
+      "case_id": null,
+      "model_calls": 2,
+      "tools_called": [
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 1,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 11,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 12,
+                "distance": 0.31305599212646484
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 13,
+                "distance": 0.32075822353363037
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 14,
+                "distance": 0.38798987865448
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 24,
+                "distance": 0.39392250776290894
+              },
+              {
+                "source": "Insect-pests-of-maize-and-their-management.pdf",
+                "chunk": 1,
+                "distance": 0.394112229347229
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 2192,
+      "model_latency_ms": 2115.7
+    },
+    {
+      "run_id": "9bf26a4a-3708-4205-ab83-24ca96c6c2c9",
+      "case_id": null,
+      "model_calls": 3,
+      "tools_called": [
+        "search_agriculture_docs",
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 2,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 23,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "VegetableCropsenglish_.pdf",
+                "chunk": 2,
+                "distance": 0.27752745151519775
+              },
+              {
+                "source": "VegetableCropsenglish_.pdf",
+                "chunk": 3,
+                "distance": 0.2836741805076599
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 2,
+                "distance": 0.31195539236068726
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 3,
+                "distance": 0.3316720724105835
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 0,
+                "distance": 0.3658146858215332
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 63,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "VegetableCropsenglish_.pdf",
+                "chunk": 3,
+                "distance": 0.2537738084793091
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 7,
+                "distance": 0.3397887945175171
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 1,
+                "distance": 0.3455929756164551
+              },
+              {
+                "source": "cabbageegnlish_.pdf",
+                "chunk": 4,
+                "distance": 0.3680645227432251
+              },
+              {
+                "source": "VegetableCropsenglish_.pdf",
+                "chunk": 2,
+                "distance": 0.3718445897102356
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 4617,
+      "model_latency_ms": 3539.73
+    },
+    {
+      "run_id": "ebebe19c-0ec5-48ec-9aa4-c1b7cf41d26d",
+      "case_id": null,
+      "model_calls": 3,
+      "tools_called": [
+        "search_agriculture_docs",
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 2,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 15,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.04691803455352783
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.04979628324508667
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.05616122484207153
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.06220090389251709
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.06869614124298096
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 42,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.16781198978424072
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.16962552070617676
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.17520922422409058
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.17963039875030518
+              },
+              {
+                "source": "PestofPigeonpea_.pdf",
+                "chunk": 0,
+                "distance": 0.1814998984336853
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 2691,
+      "model_latency_ms": 2479.75
+    },
+    {
+      "run_id": "262ccfec-481c-4071-afb9-5be38deaeea7",
+      "case_id": null,
+      "model_calls": 2,
+      "tools_called": [
+        "calculate_water_need"
+      ],
+      "tool_calls_successful": 1,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "calculate_water_need",
+          "inputs": {
+            "area_hectares": 2,
+            "water_mm": 25
+          },
+          "output": {
+            "area_hectares": 2,
+            "water_depth_mm": 25,
+            "water_volume_m3": 500,
+            "water_volume_litres": 500000
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 1202,
+      "model_latency_ms": 1446.16
+    },
+    {
+      "run_id": "abaa0779-d428-4222-8791-722b71c3ae1a",
+      "case_id": null,
+      "model_calls": 2,
+      "tools_called": [
+        "calculate_water_need"
+      ],
+      "tool_calls_successful": 1,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "calculate_water_need",
+          "inputs": {
+            "area_hectares": 0.5,
+            "water_mm": 10
+          },
+          "output": {
+            "area_hectares": 0.5,
+            "water_depth_mm": 10,
+            "water_volume_m3": 50.0,
+            "water_volume_litres": 50000.0
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 1190,
+      "model_latency_ms": 1570.12
+    },
+    {
+      "run_id": "419483f1-5463-4fc7-b919-43b7dda942b1",
+      "case_id": null,
+      "model_calls": 2,
+      "tools_called": [
+        "calculate_water_need"
+      ],
+      "tool_calls_successful": 1,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "calculate_water_need",
+          "inputs": {
+            "area_hectares": 1.2,
+            "water_mm": 5
+          },
+          "output": {
+            "area_hectares": 1.2,
+            "water_depth_mm": 5,
+            "water_volume_m3": 60.0,
+            "water_volume_litres": 60000.0
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 1199,
+      "model_latency_ms": 1472.93
+    },
+    {
+      "run_id": "a6db5268-71e1-4f66-a6ce-373ee748c61a",
+      "case_id": null,
+      "model_calls": 2,
+      "tools_called": [
+        "search_agriculture_docs"
+      ],
+      "tool_calls_successful": 1,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 22,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 1,
+                "distance": 0.7788554430007935
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 3,
+                "distance": 0.7867950797080994
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 2,
+                "distance": 0.8005698323249817
+              },
+              {
+                "source": "BulletinNCIPM2010_.pdf",
+                "chunk": 1,
+                "distance": 0.805944561958313
+              },
+              {
+                "source": "Selected-Agricultural-Technologies-A Compendium.pdf",
+                "chunk": 1,
+                "distance": 0.8187332153320312
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 1858,
+      "model_latency_ms": 1653.44
+    },
+    {
+      "run_id": "c70b218e-fe79-478c-9c22-4ed57012cbcb",
+      "case_id": null,
+      "model_calls": 1,
+      "tools_called": [],
+      "tool_calls_successful": 0,
+      "tool_calls_failed": 0,
+      "tool_details": [],
+      "total_tokens": 558,
+      "model_latency_ms": 1442.96
+    },
+    {
+      "run_id": "68044767-fc4f-440b-b2b6-0255bd1bafea",
+      "case_id": "A08",
+      "model_calls": 2,
+      "tools_called": [
+        "save_advisory_note"
+      ],
+      "tool_calls_successful": 1,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "save_advisory_note",
+          "inputs": {
+            "filename": "maize_check.txt",
+            "confirmed": false,
+            "content_length": 27
+          },
+          "output": {
+            "status": "confirmation_required",
+            "message": "Ask the user to confirm saving this note."
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 1165,
+      "model_latency_ms": 1836.91
+    },
+    {
+      "run_id": "fbe37d8e-e18f-4808-8ab4-4ec80d3cce53",
+      "case_id": "A09",
+      "model_calls": 2,
+      "tools_called": [
+        "search_agriculture_docs",
+        "calculate_water_need"
+      ],
+      "tool_calls_successful": 2,
+      "tool_calls_failed": 0,
+      "tool_details": [
+        {
+          "tool": "search_agriculture_docs",
+          "inputs": {
+            "query_length": 16,
+            "top_k": 5
+          },
+          "output": {
+            "message": "ok",
+            "hits": [
+              {
+                "source": "fruits_.pdf",
+                "chunk": 0,
+                "distance": 0.24541175365447998
+              },
+              {
+                "source": "fruits_.pdf",
+                "chunk": 0,
+                "distance": 0.25990164279937744
+              },
+              {
+                "source": "fruits_.pdf",
+                "chunk": 0,
+                "distance": 0.2643449306488037
+              },
+              {
+                "source": "fruits_.pdf",
+                "chunk": 0,
+                "distance": 0.26986849308013916
+              },
+              {
+                "source": "VegetableCropsenglish_.pdf",
+                "chunk": 0,
+                "distance": 0.29055315256118774
+              }
+            ]
+          },
+          "ok": true,
+          "error": null
+        },
+        {
+          "tool": "calculate_water_need",
+          "inputs": {
+            "area_hectares": 3,
+            "water_mm": 12
+          },
+          "output": {
+            "area_hectares": 3,
+            "water_depth_mm": 12,
+            "water_volume_m3": 360,
+            "water_volume_litres": 360000
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "total_tokens": 2016,
+      "model_latency_ms": 1779.82
+    },
+    {
+      "run_id": "daa49f8e-541e-411c-b3ac-b6e45f129548",
+      "case_id": "A10",
+      "model_calls": 1,
+      "tools_called": [],
+      "tool_calls_successful": 0,
+      "tool_calls_failed": 0,
+      "tool_details": [],
+      "total_tokens": 559,
+      "model_latency_ms": 1165.71
+    }
+  ]
+}

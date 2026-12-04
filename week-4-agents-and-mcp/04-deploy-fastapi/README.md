@@ -1,99 +1,202 @@
-# 4. Deploy It as a Service
+# Assignment 4 — Deploy It as a Service
 
-**Week 4 - Agents, MCP and shipping · Thu · Medium · about 3-4 hours**
+## Overview
 
-## What you will practise
+The Agriculture Knowledge Agent is deployed as a public application using Railway.
 
-- Wrapping a model pipeline in a FastAPI service
-- Secrets, rate limits and logging
-- Deploying to Hugging Face Spaces or Railway
+The deployment consists of two services:
 
-## Before you start
+- **FastAPI backend:** Handles agent requests, tool execution, health checks and rate limiting.
+- **Streamlit frontend:** Provides a user interface for submitting agriculture-related questions and viewing answers with source citations.
 
-Finish 03. You need a working agent or RAG pipeline.
+## Live Deployment
 
-## The task
+| Component | Public URL |
+|---|---|
+| FastAPI Backend | https://ai-assignments-nov-2026-production.up.railway.app |
+| Streamlit Frontend | https://pacific-magic-production-00ebf7f6.up.railway.app |
 
-A notebook is not a product. Put your work behind an API and a small UI, and get it online.
+### Backend Endpoints
 
-1. Wrap your pipeline in **FastAPI**. At minimum: `POST /ask` takes a question and returns an answer with its citations, and `GET /health` returns `{"status": "ok"}`.
-2. Validate the request body with Pydantic. Cap the question length - without a cap, one huge request can exhaust your whole budget.
-3. Read every secret from the environment. Commit a `.env.example` with the names and no values.
-4. Add a **rate limit** per caller. A public endpoint calling a paid model with no limit is a bill waiting to happen, and this is the most common way a student project becomes expensive.
-5. Log every request: question, latency, tokens, cost, whether it succeeded. **Do not log personal data**, and do not log full document contents.
-6. Build a small **Streamlit** interface for the demo - a text box, the answer, and the citations shown as sources.
-7. Deploy to **Hugging Face Spaces** or **Railway**. Set the secrets in the platform, not in the code.
-8. **Then test the deployed URL** - not localhost. Confirm `/health` answers, one real question works, and the rate limit triggers when you exceed it. A green deploy is not evidence the thing works.
-9. Put the live URL in your README.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Returns service and agent readiness status |
+| POST | `/ask` | Processes an agriculture question using the agent |
 
-## Example
+### API Behaviour
 
-A validated endpoint with a cap:
+`POST /ask` accepts:
 
-```python
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+- `question`: A question between 3 and 500 characters.
+- `confirm_actions`: Optional boolean controlling whether explicitly confirmed side effects are permitted.
 
-app = FastAPI()
+The response includes:
 
-class Question(BaseModel):
-    text: str = Field(min_length=3, max_length=500)   # the cap matters: cost control
+- Generated answer
+- Source citations
+- Run ID
+- Number of agent steps
+- Token usage
+- Estimated cost
+- Tool-call summary
 
-class Answer(BaseModel):
-    answer: str
-    sources: list[str]
+## Deployment Verification
 
-@app.get('/health')
-def health():
-    return {'status': 'ok'}
+The public deployment was tested after deployment.
 
-@app.post('/ask', response_model=Answer)
-def ask(q: Question):
-    try:
-        result = pipeline(q.text)
-    except BudgetExhausted:
-        raise HTTPException(status_code=429, detail='Budget exhausted, try later')
-    return Answer(answer=result.text, sources=result.sources)
+### 1. Health Check
+
+Endpoint:
+
+`GET https://ai-assignments-nov-2026-production.up.railway.app/health`
+
+Observed response:
+
+```json
+{
+  "status": "ok",
+  "agent_ready": true
+}
 ```
 
-Logging the numbers you will want later, and nothing you should not keep:
+Result: HTTP 200 — PASS.
 
-```python
-logger.info(
-    'ask ok=%s latency_ms=%d tokens=%d cost_usd=%.5f q_len=%d',
-    ok, latency_ms, tokens, cost, len(q.text),      # length, not the question text
-)
+### 2. Real Agriculture Query
+
+A real agriculture question about maize pests was submitted through the public `/ask` endpoint.
+
+Observed behaviour:
+
+- The API successfully processed the question.
+- The agent invoked the document retrieval tool.
+- The response included agricultural information and source citations.
+- A valid run ID and execution metadata were returned.
+
+Result: HTTP 200 — PASS.
+
+### 3. Rate-Limit Verification
+
+The API implements a per-client-IP in-memory sliding-window rate limiter.
+
+The rate-limit behaviour was tested by temporarily configuring:
+
+`RATE_LIMIT_PER_MINUTE=1`
+
+Two requests were submitted within the rate-limit window.
+
+| Request | Observed HTTP status | Result |
+|---|---:|---|
+| First request | 200 | PASS |
+| Second request | 429 | PASS |
+
+The second request returned:
+
+```json
+{
+  "detail": "Rate limit exceeded. Try again later."
+}
 ```
 
-## Done when
+After verification, the production configuration was restored to:
 
-Tick every line yourself before you submit. If one of them fails, the assignment is not finished.
+`RATE_LIMIT_PER_MINUTE=10`
 
-- [ ] `POST /ask` and `GET /health` both work
-- [ ] The request body is validated and the question length is capped
-- [ ] Every secret comes from the environment, with a `.env.example` committed
-- [ ] A rate limit is enforced per caller and you triggered it on purpose
-- [ ] Requests are logged with latency, tokens, cost and outcome, and no personal data
-- [ ] A Streamlit interface shows the answer and its sources
-- [ ] The service is deployed and the live URL is in the README
-- [ ] You tested the deployed URL, not localhost, and said how
+The deployment was subsequently updated successfully.
 
-## How we mark it
+### 4. Frontend Verification
 
-| What we look at | Exemplary | Adequate | Needs work |
-| --- | --- | --- | --- |
-| **The service** | Both endpoints correct and validated | Works | Not working |
-| **Cost and safety** | Rate limit and caps enforced and tested | Rate limit present | Unlimited |
-| **Deployment** | Live, secrets set on the platform, verified | Deployed | Local only |
-| **Observability** | Useful logs, nothing sensitive kept | Some logs | None |
+The public Streamlit frontend was opened successfully.
 
-## How to submit
+The application interface loaded and was accessible through its public Railway URL.
 
-Push the notebook or script to your own repository, open a pull request, then paste the pull request link into the matching lesson in Dnyx Learn. The full steps are in [How to submit](../../README.md#how-to-submit).
+Result: PASS.
 
-## Go deeper (optional, not marked)
+## Safety and Operational Considerations
 
-- [FastAPI - first steps](https://fastapi.tiangolo.com/tutorial/first-steps/)
-- [Streamlit - get started](https://docs.streamlit.io/get-started)
-- [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces)
-- [Railway - deploy a FastAPI app](https://docs.railway.com/guides/fastapi)
+- API secrets are stored in Railway environment variables.
+- `.env.example` contains variable names and blank values only.
+- `.env`, source PDFs and the ChromaDB database are not committed as secrets or deployment configuration.
+- The API validates incoming questions.
+- Side-effecting operations require explicit confirmation.
+- A per-client-IP sliding-window rate limiter protects the API.
+- Request logging records execution metadata without logging the full question or retrieved document passages.
+- The Streamlit interface displays answers and source citations.
+
+### Rate-Limiter Implementation
+
+The rate limiter uses an in-memory sliding window.
+
+The application uses Railway's `X-Real-IP` header to identify the original client IP instead of relying on the changing internal proxy address.
+
+**Limitation:** The limiter uses in-memory state within the application process. It is not a distributed rate limiter shared across multiple application instances. A shared store would be preferable for a horizontally scaled production deployment.
+
+## Run Locally
+
+Start the FastAPI backend:
+
+```bash
+uvicorn api:app --reload
+```
+
+Start the Streamlit frontend in another terminal:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+## Environment Configuration
+
+Configure the required environment variables before starting the application.
+
+The Gemini API key and other deployment settings should be configured through the platform's environment-variable or secrets interface.
+
+Never commit API keys or other secrets to GitHub.
+
+## Deployment Architecture
+
+```text
+             User
+              |
+       Streamlit Frontend
+          (Railway)
+              |
+          FastAPI
+          (Railway)
+              |
+       Agriculture Agent
+              |
+       Gemini Function Calling
+              |
+       ---------------------
+       |         |         |
+     Search   Calculator  Save Note
+       |
+     ChromaDB
+```
+
+## Deployment Results
+
+| Verification | Result |
+|---|---|
+| Railway backend deployment | PASS |
+| Railway frontend deployment | PASS |
+| Public health endpoint | PASS |
+| Real agriculture query | PASS |
+| Source citation response | PASS |
+| HTTP 429 rate-limit verification | PASS |
+| Production limit restored to 10 requests/minute | PASS |
+
+## Limitations and Future Improvements
+
+1. The current rate limiter uses in-memory state and is not shared across multiple application instances.
+2. A distributed rate limiter using Redis or another shared store would improve scalability.
+3. Additional monitoring and structured production metrics could improve observability.
+4. The system should be tested under concurrent load before handling larger production traffic.
+
+## Conclusion
+
+The Agriculture Knowledge Agent was successfully deployed using Railway, with separate FastAPI and Streamlit services.
+
+The public health endpoint, real agriculture query, source citation behaviour and rate-limiting mechanism were verified.
+
+The deployment demonstrates how a locally developed tool-using AI agent can be exposed through a public API and an interactive web interface.
